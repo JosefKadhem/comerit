@@ -41,8 +41,8 @@ adds three ways the same figures could become unreliable.
 
 ## Example for the billing check
 
-Use one consultant working the same week at SEK 1,000 per hour. This is a proposed
-test case for the revised flow.
+The [weekly reporting test](../scripts/Test-WeeklyReporting.ps1) uses one
+consultant working on two courses in the same week at SEK 1,000 per hour.
 
 | Course | Hours | Billable amount |
 |---|---:|---:|
@@ -55,10 +55,31 @@ rows would wrongly bill the school for 20 hours.
 
 ## Work to be done
 
-- [ ] Add two courses with separate limits to one assignment.
-- [ ] Allocate the prototype's demo entries and run the [migration checks](04-data-model.md#migration-checks).
-- [ ] Record one consultant's hours on both courses in the same week. Reload and verify both entries.
-- [ ] Check that a course can trigger a warning while the assignment is still within budget.
-- [ ] Use the [billing example](#example-for-the-billing-check) to check the course subtotals and assignment total for the selected month.
-- [ ] Test the course changes on a fresh database and a copy of the prototype database with demo entries.
-- [ ] Complete the shared [delivery checks](08-original-plan.md#delivery-checks) for the revised app.
+- [x] Link each time entry to a **course**. Determine the assignment through that course.
+- [x] Allow multiple courses per assignment, each with its own agreed hours and budget in SEK.
+- [x] Let a consultant report hours on multiple courses in the same week.
+- [x] Transfer previously recorded hours to the correct courses without losing or duplicating any hours.
+- [x] Show total hours and amounts in SEK for each assignment and each course in the monthly invoice summary.
+
+### Verification checks
+
+- [x] Run the [migration checks](04-data-model.md#migration-checks) on the demo entries.
+- [x] Reload the page and verify that both weekly entries for the same consultant are still visible.
+- [x] Check that a course can trigger a warning while the assignment is still within budget.
+- [x] Use the [billing example](#example-for-the-billing-check) to check the course subtotals and assignment total for the selected month.
+- [x] Test the course changes on a fresh database and a copy of the prototype database with demo entries.
+
+### Results from the final checks
+
+The [original plan](08-original-plan.md#goal-and-order-of-work) put weekly
+reporting immediately after the assignment overview. The course requirement
+made two tasks a prerequisite for that form. Each course needed an agreed
+budget, and existing entries needed a way to keep their original assignment
+until the correct course was known.
+
+| What the check covered | Observed result |
+|---|---|
+| Preserve earlier hours (C4) | The four demo entries still totalled 107 hours and SEK 107,000. The [migration test](../scripts/Test-CourseMigration.ps1) also checked an entry without a known course. |
+| Report hours on two courses (K2, C1, C3) | Both entries in the billing example remained after a reload. A duplicate submission was rejected. |
+| Warn at either level (K1, K3, C2) | The first preview checked only the course. After the fix, entering 8 hours on a 10-hour assignment triggered a warning even when the course had 50 hours available. |
+| Reconcile the month (K4, C5) | The example produced one assignment subtotal of 10 hours and SEK 10,000. In a separate [browser check](06-step-by-step.md#8-check-a-monthly-invoice-summary), December rose from 87 to 97 hours while November stayed at 20. |

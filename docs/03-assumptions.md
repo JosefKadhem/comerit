@@ -9,8 +9,10 @@ the agreed limits from a school's Word document into the form. The brief does
 not specify a file format for importing historical records, so the plan assumes
 manual entry of agreement details and weekly hours.
 
-For the course change, the demo entries represent hours already recorded against
-assignments in the first version of the new application.
+The original time entries contain no course information. The course names,
+limits and [mapping of the four demo entries](04-data-model.md#course-allocation)
+are fictional examples chosen to illustrate the change. Other entries require
+an explicit choice because a consultant can teach several courses in one week.
 
 ## Technology choice
 
@@ -18,6 +20,14 @@ The brief says to use the programme's stack and also names Java or .NET for the
 backend. The chosen backend is C++ because this is a C/C++ programme. This is my
 interpretation. React and PostgreSQL match the named
 frontend and database.
+
+## Weekly reporting
+
+- Each report covers one consultant's total for one course in a Monday–Sunday week. Picking any day in that week selects the same Monday.
+- A second report for the same consultant, course and week is rejected to prevent double counting. The consultant can report other courses in the same week.
+- Hours are entered in quarter-hour increments. Across all courses and assignments, a consultant cannot report more than the 168 hours in a week.
+- The form starts at SEK 1,000 per hour to match the demo data. The billable rate can range from SEK 0.01 to SEK 100,000 per hour.
+- The prototype reuses a consultant when an entered name matches an existing one, ignoring case. This assumes distinct names in the demo.
 
 ## Time and money
 
@@ -29,7 +39,7 @@ frontend and database.
 
 ## Warning rules
 
-The proposed warning point leaves one fifth of the allowance for staff to act.
+The chosen warning point leaves one fifth of the allowance for staff to act.
 Check hours and money separately and display the more serious of the two results.
 
 | Share used | Status |
@@ -39,24 +49,25 @@ Check hours and money separately and display the more serious of the two results
 | Exactly 100% | Budget reached |
 | Above 100% | Budget exceeded |
 
-Keep a negative balance visible after an overrun. The planned time form should
-still accept actual work so that the overview reflects what was delivered.
+The form previews the effect of a report on both the course and assignment
+before saving. It accepts work that exceeds the budget. The negative balance
+stays visible so staff can see the full extent of the overrun.
 
 ## Billing month
 
-Use Monday to identify a reporting week. For monthly billing, the proposed rule
-assigns all hours to the month containing that Monday. For example, a week starting
-on 30 November belongs to November even if most days fall in December.
+The brief asks for weekly reports and monthly billing without specifying how to
+split weeks across months. The app assigns all hours and their billable amount
+to the month containing the Monday. For example, the week from 30 November
+to 6 December 2026 counts in November.
 
-This gives each weekly entry one billing month. Splitting it precisely would require
-daily hours or an agreed way to divide the week.
+This keeps every entry in exactly one month. An exact split would require daily
+hours or an agreed way to divide a weekly total. The summary includes all
+reported work, even if a course or assignment has exceeded its budget.
 
 ## Course budgets
 
-In the proposed model, the assignment keeps its own agreed limits. Adding a course
-does not increase the school's overall agreement. Apply the same warning rules to
-each course and to the assignment as a whole. A course can run out of hours while
-the assignment still has time left.
-
-The [data model](04-data-model.md#course-allocation) explains how to handle older
-entries when the correct course is unknown.
+Each course has its own limits. Their sum can differ from the assignment limits
+because the school agreement remains the overall budget. Adding a course uses
+no hours. Only recorded work counts towards usage. The same warning rules apply
+at both levels, so one course can run out of hours while the assignment still
+has time left.

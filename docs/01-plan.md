@@ -43,7 +43,7 @@ are outside this delivery.
 |---|---|
 | [Requirements](02-requirements.md) | Customer requirements, acceptance checks and technical delivery |
 | [Assumptions](03-assumptions.md) | Business rules and technical choices where the brief leaves room for interpretation |
-| [Data model](04-data-model.md) | Current database structure and proposed course migration |
+| [Data model](04-data-model.md) | Database structure, course allocation and migration checks |
 | [Application walkthrough](06-step-by-step.md) | How an assignment moves between the browser, API and database |
 | [Known limitations](07-known-limitations.md) | Gaps in the current version and their effect on users |
 

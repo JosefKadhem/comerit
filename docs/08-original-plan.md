@@ -30,17 +30,20 @@ misleading balance while they are still scheduling hours.
 
 ## Work to be done
 
+This is the original checklist. The [revised plan](09-revised-plan.md#work-to-be-done)
+tracks the course change. The delivery checks below record the final outcome.
+
 - [ ] Review the brief, start the app and trace one assignment from the browser to PostgreSQL.
 - [ ] Save a consultant's hours for one assignment and week. Reload the page and check the entry.
 - [ ] Check the remaining hours and SEK balance. Test each warning threshold separately.
 - [ ] Prepare a monthly invoice summary and check that a week spanning two months is billed once.
 
-See the [revised checklist](09-revised-plan.md#work-to-be-done) for the changes introduced by course reporting.
-
 ### Delivery checks
 
-- [ ] Run the automated tests and check the full workflow from a fresh clone.
-- [ ] Update the README, data model and known limitations to match the app.
-- [ ] Write and review the reflection PDF.
-- [ ] Rehearse and record the demo, then check the video and sound.
-- [ ] Verify access to the repository and recording, resolve any upload issues and submit the materials.
+- [x] Build an application that lets Comerit AB manage teaching assignments.
+- [x] View each assignment's agreed hours and budget in SEK.
+- [x] Record hours worked by each consultant per week.
+- [x] Compare hours and amounts used with the agreed limits and see a warning before either limit is reached.
+- [x] Generate an invoice summary for a selected month.
+- [x] Update the README, data model and known limitations to match the app.
+- [x] Run the automated tests and check the full workflow from a fresh clone.
