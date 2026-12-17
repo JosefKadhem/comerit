@@ -22,7 +22,7 @@ if(COMERIT_BUILD_SERVER)
     find_package(nlohmann_json CONFIG REQUIRED)
     find_package(PkgConfig REQUIRED)
     pkg_check_modules(HTTPLIB REQUIRED IMPORTED_TARGET cpp-httplib)
-    add_executable(comerit_api src/main.cpp src/database.cpp)
+    add_executable(comerit_api src/main.cpp src/database.cpp src/invoice_summary.cpp)
     target_link_libraries(comerit_api PRIVATE comerit_domain PostgreSQL::PostgreSQL
         nlohmann_json::nlohmann_json PkgConfig::HTTPLIB)
     if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")

@@ -28,10 +28,34 @@ export async function getAssignments(signal) {
   return data
 }
 
-export function createAssignment(assignment) {
-  return request('/api/assignments', {
+function post(path, body) {
+  return request(path, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(assignment),
+    body: JSON.stringify(body),
   })
+}
+
+export function createAssignment(assignment) {
+  return post('/api/assignments', assignment)
+}
+
+export function createCourse(course) {
+  return post('/api/courses', course)
+}
+
+export function allocateTimeEntry(entryId, courseId) {
+  return post(`/api/time-entries/${entryId}/allocate`, { courseId })
+}
+
+export function getConsultants(signal) {
+  return request('/api/consultants', { signal })
+}
+
+export function reportTime(entry) {
+  return post('/api/time-entries', entry)
+}
+
+export function getInvoiceSummary(month, signal) {
+  return request(`/api/invoice-summary?month=${encodeURIComponent(month)}`, { signal })
 }

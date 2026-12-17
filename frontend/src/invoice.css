@@ -1,0 +1,99 @@
+.main-nav { display: flex; gap: 5px; margin-right: auto; margin-left: 20px; }
+.main-nav a {
+  color: #435c52; font-size: .86rem; font-weight: 600; text-decoration: none;
+  padding: 9px 16px; border-radius: 7px;
+}
+.main-nav a:hover { background: #f3f6f4; }
+.main-nav a[aria-current] { color: #173d35; background: #e6f1eb; }
+.main-nav a:focus-visible { outline: 3px solid #65a18c; }
+
+.invoice { color: #23332f; font-variant-numeric: tabular-nums; }
+.invoice-heading, .invoice-tools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; }
+.invoice-heading { justify-content: space-between; }
+.invoice-tools { gap: 10px; }
+.invoice-tools .button { width: auto; min-height: 42px; margin-top: 0; }
+.invoice button:disabled { cursor: not-allowed; }
+.month-field label { display: block; font-size: .78rem; font-weight: 650; margin-bottom: 5px; }
+.month-picker {
+  display: flex; min-height: 42px; background: white; border: 1px solid #cdd8d0;
+  border-radius: 6px; align-items: stretch;
+}
+.month-picker button {
+  border: 0; color: var(--green); background: transparent; padding: 0 12px;
+  font-size: 1.4rem; line-height: 1.1; border-radius: 6px;
+}
+.month-picker button:hover { background: #eaf0eb; }
+.month-picker input {
+  min-width: 0; width: 168px; background: white; color: #23332f; border: 0;
+  border-inline: 1px solid var(--border); font-size: .86rem; padding: 6px 9px;
+}
+.billing-rule { color: #546962; font-size: .85rem; margin: 16px 0 26px; }
+.invoice-totals {
+  display: grid; grid-template-columns: 2fr 1fr 1.2fr; gap: 20px; align-items: center;
+  padding: 24px 28px; border-radius: 12px; background: #173d35; color: white; margin-bottom: 22px;
+}
+.invoice-totals h2, .invoice-totals strong { font-size: 1.55rem; line-height: 1.35; letter-spacing: -.025em; font-weight: 650; }
+.invoice-totals p { color: #c8dfd7; font-size: .84rem; margin-block: 3px; }
+.invoice-totals > div + div { border-left: 1px solid #ffffff3b; padding-left: 28px; }
+.invoice-group {
+  border-radius: 12px; border: 1px solid var(--border); background: white;
+  padding: 23px 28px 19px; margin-top: 18px; overflow-wrap: anywhere;
+}
+.invoice-group .customer-name { margin-bottom: 4px; }
+.invoice-group h2 { font-size: 1.17rem; margin-bottom: 16px; }
+.invoice-group table { width: 100%; border-spacing: 0; font-size: .9rem; }
+.invoice-group th, .invoice-group td { text-align: right; padding: 12px; font-weight: 400; }
+.invoice-group th:first-child { width: 44%; text-align: left; }
+.invoice-group th:nth-child(2) { width: 13%; }
+.invoice-group th:nth-child(3) { width: 16%; }
+.invoice-group thead th { color: #52665f; padding-block: 7px; font-size: .76rem; font-weight: 600; }
+.invoice-group tbody :is(th, td) { border-top: 1px solid #e6ebe7; }
+.invoice-group tfoot :is(th, td) { font-weight: 650; background: #eaf3ed; color: #173d35; }
+.invoice-group tfoot th { border-radius: 6px 0 0 6px; }
+.invoice-group tfoot td:last-child { border-radius: 0 6px 6px 0; }
+.invoice-group .unallocated, .invoice .pending-notice { color: #805100; background: #fff3da; }
+.invoice a { color: inherit; }
+
+@media (max-width: 850px) {
+  .invoice-totals { grid-template-columns: 1.4fr 1fr 1.1fr; }
+  .invoice-totals > div + div { padding-left: 16px; }
+  .invoice-totals h2, .invoice-totals strong { font-size: 1.25rem; }
+}
+@media (max-width: 700px) {
+  .site-header .header-inner { flex-wrap: wrap; gap: 12px; padding-block: 14px; }
+  .main-nav { order: 3; width: 100%; margin: 0; }
+  .main-nav a { flex: 1; text-align: center; padding: 8px 4px; font-size: .8rem; }
+  .invoice-tools { width: 100%; }
+  .invoice-totals { grid-template-columns: 1fr 1.3fr; padding: 18px; gap: 12px; }
+  .invoice-totals > div:first-child { grid-column: 1 / -1; }
+  .invoice-totals > div + div { padding: 0; border: 0; overflow-wrap: anywhere; }
+  .invoice-group { padding: 17px 12px 12px; }
+  .invoice-group table { font-size: .82rem; }
+  .invoice-group th, .invoice-group td { padding: 10px 6px; }
+  .invoice-group th:first-child { width: 40%; }
+  .invoice-group th:nth-child(3) { width: 21%; }
+  .invoice-group :is(th, td):nth-child(2) { display: none; }
+}
+@media (max-width: 540px) {
+  .invoice-tools .month-field { width: 100%; }
+  .month-picker input { flex: 1; }
+  .invoice-tools .button { flex: 1; }
+  .invoice-totals strong { font-size: 1.08rem; }
+}
+
+@media print {
+  .site-header, .site-footer, .skip-link, .invoice-tools { display: none; }
+  :root { background: white; }
+  body, .invoice { background: white; color: black; }
+  .page-shell { padding: 0; }
+  .invoice h1 { font-size: 21pt; }
+  .invoice h1::before { content: 'Comerit · '; }
+  .invoice-totals, .invoice-group { border: 1px solid #999; break-inside: avoid; padding: 12pt; }
+  .invoice-totals { display: flex; justify-content: space-between; }
+  .invoice-totals, .invoice-totals p, .invoice-group tfoot :is(th, td) { background: white; color: black; }
+  .invoice-totals h2, .invoice-totals strong { font-size: 13pt; }
+  .invoice-group tfoot { display: table-row-group; }
+  .invoice-group tfoot :is(th, td) { border-top: 1px solid #555; }
+  .invoice-group tr { break-inside: avoid; }
+  .invoice-group :is(th, td):nth-child(2) { display: table-cell; }
+}
